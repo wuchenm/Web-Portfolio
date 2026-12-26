@@ -740,20 +740,23 @@
             margin-bottom: 44px;
         }
 
-        /* LEAD ME image gallery */
-        .leadme-featured .leadme-gallery {
+        /* Matching three-image galleries for LEAD ME and FPGA */
+        .leadme-featured .leadme-gallery,
+        .featured-project .fpga-gallery {
             grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 12px;
         }
 
-        .leadme-featured .leadme-gallery .project-img {
+        .leadme-featured .leadme-gallery .project-img,
+        .featured-project .fpga-gallery .project-img {
             aspect-ratio: 1 / 1;
             object-fit: contain;
             background: var(--panel);
         }
 
         @media (max-width: 620px) {
-            .leadme-featured .leadme-gallery {
+            .leadme-featured .leadme-gallery,
+            .featured-project .fpga-gallery {
                 grid-template-columns: 1fr;
             }
         }
@@ -2309,7 +2312,7 @@
 
                 <article class="project card featured-project">
 
-                    <div class="project-gallery">
+                    <div class="project-gallery fpga-gallery">
 
                         <img
                             src="images/FPGA_SoC-3DView.png"
@@ -2321,6 +2324,13 @@
                         <img
                             src="images/FPGA-SoC-2DView.png"
                             alt="PCB layout of custom 6-layer Zynq-7000 FPGA-SoC development board"
+                            class="project-img"
+                            loading="lazy"
+                        >
+
+                        <img
+                            src="images/PhysicalFPGA.webp"
+                            alt="Photograph of the assembled custom Zynq-7000 FPGA-SoC development board"
                             class="project-img"
                             loading="lazy"
                         >
@@ -2340,7 +2350,7 @@
                     </div>
 
                     <p>
-                        Designed a custom 6-layer Zynq-7000 FPGA-SoC development board
+                        Designed and assembled a custom 6-layer Zynq-7000 FPGA-SoC development board
                         integrating DDR3L memory, eMMC storage, QSPI flash, a Wi-Fi/BLE module,
                         USB, microSD, JTAG, and external expansion interfaces. Developed the
                         complete power architecture, schematic, and PCB layout with high-density
