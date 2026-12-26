@@ -740,6 +740,28 @@
             margin-bottom: 44px;
         }
 
+        /* Full-width capstone spotlight; scoped to LEAD ME only */
+        .featured-project.leadme-featured {
+            grid-column: 1 / -1;
+        }
+
+        .leadme-featured .leadme-gallery {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .leadme-featured .leadme-gallery .project-img {
+            aspect-ratio: 1 / 1;
+            object-fit: contain;
+            background: var(--panel);
+        }
+
+        @media (max-width: 620px) {
+            .leadme-featured .leadme-gallery {
+                grid-template-columns: 1fr;
+            }
+        }
+
         .featured-project {
             padding: 18px;
 
@@ -838,7 +860,7 @@
            ========================================================= */
 
         .grid.wip-projects {
-            grid-template-columns: repeat(3, minmax(0, 1fr));
+            grid-template-columns: repeat(2, minmax(0, 1fr));
 
             gap: 20px;
 
@@ -2221,6 +2243,71 @@
 
             <div class="grid featured-projects">
 
+                <!-- =============================================
+                     LEAD ME CAPSTONE
+                     ============================================= -->
+
+                <article class="project card featured-project leadme-featured">
+
+                    <div class="project-gallery leadme-gallery">
+                        <img
+                            src="images/LEADME-3D.png"
+                            alt="Altium 3D render of the custom LEAD ME PCB"
+                            class="project-img"
+                            loading="lazy"
+                        >
+                        <img
+                            src="images/PhysicalLeadMe.webp"
+                            alt="Physical assembled LEAD ME printed circuit board"
+                            class="project-img"
+                            loading="lazy"
+                        >
+                        <img
+                            src="images/FullPhysicalAssembledLeadMe.webp"
+                            alt="LEAD ME integrated hardware with connected peripherals"
+                            class="project-img"
+                            loading="lazy"
+                        >
+                    </div>
+
+                    <span class="project-status">
+                        Featured Project · Completed
+                    </span>
+
+                    <h3>
+                        LEAD ME | Wearable Assistive Navigation System
+                    </h3>
+
+                    <div class="meta">
+                        Northeastern University · Senior Capstone · 2026
+                    </div>
+
+                    <p>
+                        Designed, assembled, and validated a custom PCB for LEAD ME,
+                        a wearable assistive navigation system for visually impaired users.
+                        The board integrates a Nordic nRF52840 MCU with a custom 2.4 GHz PCB
+                        trace antenna, a PMIC for USB-C charging and external battery operation,
+                        five dedicated DRV2605L haptic drivers, each paired with an LRA motor,
+                        a BMI270 IMU, three multizone Time-of-Flight sensors, and a LiDAR interface.
+                        Additional features include an I²C multiplexer and an SWD debugging
+                        connector. Developed and integrated embedded firmware for real-time
+                        sensor acquisition, directional haptic feedback, and BLE communication.
+                    </p>
+
+                    <div class="tags">
+                        <span class="tag">Altium Designer</span>
+                        <span class="tag">PCB Design</span>
+                        <span class="tag">nRF52840</span>
+                        <span class="tag">Zephyr RTOS</span>
+                        <span class="tag">RF Design / BLE</span>
+                        <span class="tag">Power Management</span>
+                        <span class="tag">ToF / LiDAR / IMU</span>
+                        <span class="tag">Haptic Feedback</span>
+                        <span class="tag">Hardware Validation</span>
+                    </div>
+
+                </article>
+
 
                 <!-- =============================================
                      FPGA BOARD
@@ -2542,51 +2629,6 @@
 
             <div class="grid wip-projects">
 
-                <!-- =============================================
-                    LEAD ME CAPSTONE
-                ============================================= -->
-
-                <article class="project card wip-project">
-
-                    <img
-                        src="images/LEADME-3D.png"
-                        alt="3D render of the LEAD ME custom PCB for wearable haptic feedback and assistive navigation"
-                        class="project-img"
-                        loading="lazy"
-                    >
-
-                    <span class="wip-badge">
-                        <span class="wip-dot"></span>
-                        In Development
-                    </span>
-
-                    <h3>
-                        LEAD ME Assistive Navigation System
-                    </h3>
-
-                    <div class="meta">
-                        Northeastern Capstone · 2026
-                    </div>
-
-                    <p>
-                        Designing a custom PCB for LEAD ME, a wearable assistive
-                        navigation system for visually impaired users. Integrating
-                        a Nordic wireless MCU, power management, LiDAR and sensor
-                        interfaces, and distributed haptic motor drivers to enable
-                        directional feedback and embedded communication.
-                    </p>
-
-                    <div class="tags">
-
-                        <span class="tag">PCB Design</span>
-                        <span class="tag">Wearable Electronics</span>
-                        <span class="tag">Haptic Feedback</span>
-                        <span class="tag">Embedded Systems</span>
-                        <span class="tag">Sensor Integration</span>
-
-                    </div>
-
-                </article>
 
 
                 <!-- =============================================
